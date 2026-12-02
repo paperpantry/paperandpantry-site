@@ -154,11 +154,62 @@
     </div>
   </div>
 <main id="main">
-<div class="prose-page "><nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Home</span></li><li><span aria-current="page">Contact</span></li></ol></nav><h1>Contact</h1><p class="lede">Questions about an order, a size or your wording? Message me on Etsy.</p>
+<div class="prose-page "><nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Home</span></li><li><span aria-current="page">Contact</span></li></ol></nav><h1>Contact</h1><p class="lede">Questions about an order, a size, your wording, or a custom request? Send a note below or message me on Etsy.</p>
   <div class="contact-cards">
     <a class="contact-card" href="https://www.etsy.com/messages/new?with_shop=PaperAndPantryCo" target="_blank" rel="noopener"><strong>Message me on Etsy</strong><span>The best way to reach me about an order.</span></a>
-    
+
   </div>
+  <style>
+    .contact-form { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); background: var(--paper); padding: clamp(20px, 4vw, 32px); margin: 0 0 24px; }
+    .contact-form h2 { font-size: 1.6rem; margin-bottom: 4px; }
+    .contact-form label { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 12px; }
+    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea { font: 300 1rem/1.5 var(--sans); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; width: 100%; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--ink); }
+    .contact-form .g-recaptcha { margin-top: 16px; }
+    .contact-form button { align-self: flex-start; margin-top: 18px; }
+    .contact-form .form-note { margin: 12px 0 0; min-height: 1.4em; font-size: .92rem; color: var(--ink-soft); }
+  </style>
+  <form class="contact-form" id="contactForm" action="https://formspree.io/f/xgavyqgk" method="POST">
+    <h2>Send a message</h2>
+    <label for="cf-name">Name</label>
+    <input type="text" id="cf-name" name="name" autocomplete="name" required>
+
+    <label for="cf-email">Email</label>
+    <input type="email" id="cf-email" name="_replyto" autocomplete="email" required>
+
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="6" required></textarea>
+
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="g-recaptcha" data-sitekey="6LeRYeotAAAAAJ90A8R-7ewfU7djWGBK6kMekA5Y"></div>
+
+    <button type="submit" class="btn btn-dark">Send message</button>
+    <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+  </form>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script>
+    (function () {
+      var form = document.getElementById('contactForm');
+      var note = document.getElementById('formNote');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (window.grecaptcha && grecaptcha.getResponse().length === 0) {
+          note.textContent = 'Please check the "I’m not a robot" box before sending.';
+          return;
+        }
+        note.textContent = 'Sending…';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+          .then(function (res) {
+            if (res.ok) { note.textContent = 'Thanks! Your message has been sent.'; form.reset(); }
+            else { note.textContent = 'Something went wrong. Please try again or message me on Etsy.'; }
+          })
+          .catch(function () { note.textContent = 'Something went wrong. Please try again or message me on Etsy.'; })
+          .finally(function () { if (window.grecaptcha) grecaptcha.reset(); });
+      });
+    })();
+  </script>
   <p>The <a href="/faq/">FAQ</a> covers shipping, personalization, proofs and materials.</p></div>
 </main>
 <footer class="footer">
