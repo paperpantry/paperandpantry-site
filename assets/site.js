@@ -163,4 +163,15 @@
     input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { if (index) { run(); history.replaceState(null, '', '?q=' + encodeURIComponent(input.value)); } }, 150); });
     form.addEventListener('submit', function (e) { e.preventDefault(); if (index) run(); });
   }
+
+  // ── carousels (home page): arrows scroll one view at a time and hide at either end (Dec 1 2026) ──
+  $$('[data-carousel]').forEach(function (c) {
+    var sc = $('.scroller', c), prev = $('.car-btn.prev', c), next = $('.car-btn.next', c);
+    if (!sc || !prev || !next) return;
+    function upd() { prev.disabled = sc.scrollLeft < 8; next.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 8; }
+    [prev, next].forEach(function (b) { b.addEventListener('click', function () { sc.scrollBy({ left: Number(b.getAttribute('data-car')) * sc.clientWidth * 0.9, behavior: 'smooth' }); }); });
+    sc.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  });
 })();
